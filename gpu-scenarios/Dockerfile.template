@@ -2,7 +2,6 @@ FROM quay.io/krkn-chaos/krkn:latest
 
 RUN "${PYTHON_CMD:-python3.11}" -c 'from krkn.scenario_plugins.gpu.gpu_scenario_plugin import GpuScenarioPlugin'
 
-COPY metrics_config.yaml.template /home/krkn/kraken/config/kube_burner.yaml.template
 COPY config.yaml.template /home/krkn/kraken/config/config.yaml.template
 COPY env.sh /home/krkn/main_env.sh
 COPY common_run.sh /home/krkn/common_run.sh
