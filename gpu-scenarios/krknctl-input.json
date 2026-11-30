@@ -1,0 +1,144 @@
+[
+    {
+        "name": "fault-type",
+        "short_description": "GPU fault type",
+        "description": "Select the GPU fault to inject.",
+        "variable": "GPU_FAULT_TYPE",
+        "type": "enum",
+        "allowed_values": "vram-pressure,compute-pressure,clock-limit,power-limit",
+        "required": "true"
+    },
+    {
+        "name": "gpu-vram",
+        "short_description": "GPU memory to hold",
+        "description": "Required for vram-pressure. VRAM to hold as a percentage of total usable VRAM or a size in Ki, Mi, Gi, or Ti. Use one value or a comma-separated list in GPU ID order.",
+        "variable": "GPU_VRAM",
+        "type": "string"
+    },
+    {
+        "name": "memory-reserve",
+        "short_description": "Free GPU memory reserve",
+        "description": "VRAM to leave free during vram-pressure, as a size in binary units.",
+        "variable": "GPU_MEMORY_RESERVE",
+        "type": "string",
+        "default": "64Mi"
+    },
+    {
+        "name": "gpu-compute-duty-cycle",
+        "short_description": "GPU compute duty cycle",
+        "description": "Required for compute-pressure. Whole percentage from 1 to 100 with an optional percent sign. Higher values shorten the pause between batches. Use one value or a comma-separated list in GPU ID order.",
+        "variable": "GPU_COMPUTE_DUTY_CYCLE",
+        "type": "string"
+    },
+    {
+        "name": "gpu-clock-mhz",
+        "short_description": "GPU SM clock ceiling in MHz",
+        "description": "Required for clock-limit. Positive whole MHz within the supported range. Use one value or a comma-separated list in GPU ID order.",
+        "variable": "GPU_CLOCK_MHZ",
+        "type": "string"
+    },
+    {
+        "name": "gpu-power-limit-w",
+        "short_description": "GPU power limit in watts",
+        "description": "Required for power-limit. Positive whole watts within the supported range and below the current configured and enforced caps. Use one value or a comma-separated list in GPU ID order.",
+        "variable": "GPU_POWER_LIMIT_W",
+        "type": "string"
+    },
+    {
+        "name": "gpu-ids",
+        "short_description": "GPU IDs",
+        "description": "Select all eligible devices or list comma-separated host GPU indices or physical GPU UUIDs. With all, per-GPU values follow ascending host GPU index.",
+        "variable": "GPU_IDS",
+        "type": "string",
+        "default": "all"
+    },
+    {
+        "name": "duration",
+        "short_description": "Fault hold time in seconds",
+        "description": "Seconds to hold the fault after all workers are ready.",
+        "variable": "GPU_DURATION",
+        "type": "number",
+        "required": "true"
+    },
+    {
+        "name": "node-selector",
+        "short_description": "GPU node label selector",
+        "description": "Select GPU nodes by label instead of targeting pods.",
+        "variable": "NODE_SELECTOR",
+        "type": "string"
+    },
+    {
+        "name": "pod-label-selector",
+        "short_description": "GPU pod label selector",
+        "description": "Select pods by label to target the GPUs assigned to them. Requires target-namespace and cannot be combined with node-selector.",
+        "variable": "POD_LABEL_SELECTOR",
+        "type": "string"
+    },
+    {
+        "name": "target-namespace",
+        "short_description": "Application namespace",
+        "description": "Namespace containing the target pods. Required with pod targeting.",
+        "variable": "TARGET_NAMESPACE",
+        "type": "string"
+    },
+    {
+        "name": "namespace",
+        "short_description": "Worker namespace",
+        "description": "Existing namespace that allows privileged worker pods.",
+        "variable": "NAMESPACE",
+        "type": "string",
+        "default": "default"
+    },
+    {
+        "name": "number-of-nodes",
+        "short_description": "Number of matching nodes to target",
+        "description": "Limit the run to this many matching nodes. Omit to target all matching nodes.",
+        "variable": "NUMBER_OF_NODES",
+        "type": "number"
+    },
+    {
+        "name": "setup-timeout",
+        "short_description": "Worker setup timeout in seconds",
+        "description": "Seconds allowed for worker setup.",
+        "variable": "GPU_SETUP_TIMEOUT",
+        "type": "number",
+        "default": "120"
+    },
+    {
+        "name": "recovery-timeout",
+        "short_description": "Fault cleanup timeout in seconds",
+        "description": "Seconds allowed for fault cleanup.",
+        "variable": "GPU_RECOVERY_TIMEOUT",
+        "type": "number",
+        "default": "30"
+    },
+    {
+        "name": "runtime-class-name",
+        "short_description": "Worker RuntimeClass",
+        "description": "RuntimeClass for worker pods. If omitted, use nvidia when present or the cluster default otherwise.",
+        "variable": "GPU_RUNTIME_CLASS_NAME",
+        "type": "string"
+    },
+    {
+        "name": "service-account",
+        "short_description": "Worker service account",
+        "description": "Worker service account. If omitted, use the namespace default.",
+        "variable": "GPU_SERVICE_ACCOUNT",
+        "type": "string"
+    },
+    {
+        "name": "tolerations",
+        "short_description": "Worker tolerations",
+        "description": "YAML list of tolerations for worker pods.",
+        "variable": "GPU_TOLERATIONS",
+        "type": "string"
+    },
+    {
+        "name": "image",
+        "short_description": "GPU worker image",
+        "description": "GPU worker image. Override to use a mirror.",
+        "variable": "GPU_IMAGE",
+        "type": "string",
+        "default": "quay.io/krkn-chaos/krkn-hub-multiarch:workload-krkn-gpu"
+    }
+]
