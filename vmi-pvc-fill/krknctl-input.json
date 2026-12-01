@@ -4,6 +4,8 @@
     "short_description": "VMI name",
     "description": "Target VirtualMachineInstance. Required for block PVCs; optional for filesystem PVCs when PVC_NAME or POD_NAME is provided.",
     "variable": "VMI_NAME",
+    "cluster_object": "vmi_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "default": "",
     "required": "false"
@@ -13,6 +15,8 @@
     "short_description": "PVC name",
     "description": "PVC attached to the VMI, or the PVC mounted in the target pod for filesystem mode.",
     "variable": "PVC_NAME",
+    "cluster_object": "pvc_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "default": "",
     "required": "false"
@@ -22,6 +26,8 @@
     "short_description": "Pod name",
     "description": "Pod that mounts the filesystem PVC. Used when VMI_NAME and PVC_NAME are not provided.",
     "variable": "POD_NAME",
+    "cluster_object": "pod_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "default": "",
     "required": "false"
@@ -31,6 +37,7 @@
     "short_description": "Namespace",
     "description": "Namespace containing the VMI, PVC, or pod.",
     "variable": "NAMESPACE",
+    "cluster_object": "namespace_name",
     "type": "string",
     "default": "default",
     "required": "false"

@@ -4,6 +4,7 @@
         "short_description": "Namespace",
         "description": "Targeted namespace in the cluster",
         "variable": "NAMESPACE",
+        "cluster_object": "namespace_name",
         "type": "string",
         "default": "default",
         "required": "true"
@@ -23,6 +24,8 @@
         "description": "Label selector to target VMs (e.g. app=myvm). Optional if vm-name is set",
         "type": "string",
         "variable": "LABEL_SELECTOR",
+        "cluster_object": "vmi_label_selector",
+        "cluster_object_namespace_variable": "NAMESPACE",
         "default": "",
         "required": "false"
     },

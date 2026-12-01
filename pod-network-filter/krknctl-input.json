@@ -13,6 +13,8 @@
     "short_description": "Pod Selector",
     "description": "Pod selector used to target one or more pods by label",
     "variable": "POD_SELECTOR",
+    "cluster_object": "pod_label_selector",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "validator": "^$|^.+\\=.*$",
     "validation_message": "Pod selector must be in the format: key=value",
@@ -24,6 +26,8 @@
     "short_description": "Pod Name",
     "description": "The Pod name to target (if label selector not specified)",
     "variable": "POD_NAME",
+    "cluster_object": "pod_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "default": "",
     "required": "false"
@@ -33,6 +37,7 @@
     "short_description": "Namespace",
     "description": "Namespace where the scenario container will be deployed",
     "variable": "NAMESPACE",
+    "cluster_object": "namespace_name",
     "type": "string",
     "default": "default",
     "required": "false"
@@ -128,6 +133,8 @@
     "short_description": "The service account associated with the Node Pod Filter workload",
     "description": "The service account associated with the Pod Network Filter workload",
     "variable": "SERVICE_ACCOUNT",
+    "cluster_object": "service_account_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "default": "",
     "required": "false"

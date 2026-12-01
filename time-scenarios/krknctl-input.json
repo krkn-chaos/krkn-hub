@@ -15,6 +15,9 @@
         "short_description":"Label selector",
         "description":"Label of the container(s) or nodes to target",
         "variable":"LABEL_SELECTOR",
+        "cluster_object": "object_label_selector",
+        "cluster_object_kind_variable": "OBJECT_TYPE",
+        "cluster_object_namespace_variable": "NAMESPACE",
         "type":"string",
         "default":"k8s-app=etcd",
         "required":"false"
@@ -35,6 +38,10 @@
         "short_description":"Object names",
         "description":"List of the names of pods or nodes you want to skew",
         "variable":"OBJECT_NAME",
+        "cluster_object": "object_name",
+        "cluster_object_kind_variable": "OBJECT_TYPE",
+        "cluster_object_namespace_variable": "NAMESPACE",
+        "cluster_object_format": "bracket_list",
         "type":"string",
         "default":"[]",
         "validator":"^\\[\\]$|^\\[([a-zA-Z0-9._-](,)?)+[^,]\\]$",
@@ -46,6 +53,9 @@
         "short_description":"Container name",
         "description":"Container in the specified pod to target in case the pod has multiple containers running. Random container is picked if empty",
         "variable":"CONTAINER_NAME",
+        "cluster_object": "pod_container_name",
+        "cluster_object_namespace_variable": "NAMESPACE",
+        "cluster_object_parent_variable": "OBJECT_NAME",
         "type":"string",
         "default":"",
         "required":"false"
@@ -55,6 +65,7 @@
         "short_description":"Namespace",
         "description":"Namespace of the pods you want to skew, need to be set only if setting a specific pod name",
         "variable":"NAMESPACE",
+        "cluster_object": "namespace_name",
         "type":"string",
         "default":"",
         "required":"false"

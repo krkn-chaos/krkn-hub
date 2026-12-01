@@ -13,6 +13,7 @@
     "short_description": "Node Selector",
     "description": "Node selector to target nodes in the format \"<selector>=<value>\". A workload pod will be scheduled on each selected node. If left empty a random node will be selected",
     "variable": "NODE_SELECTOR",
+    "cluster_object": "node_label_selector",
     "type": "string",
     "validator": "^$|^.+\\=.*$",
     "validation_message": "Node selector must be in the format: key=value",
@@ -24,6 +25,7 @@
     "short_description": "Node Name",
     "description": "The specific node name to target. If set, takes precedence over node-selector",
     "variable": "NODE_NAME",
+    "cluster_object": "node_name",
     "type": "string",
     "default": "",
     "required": "false"
@@ -33,6 +35,7 @@
     "short_description": "Namespace",
     "description": "Namespace where the scenario workload pod will be deployed",
     "variable": "NAMESPACE",
+    "cluster_object": "namespace_name",
     "type": "string",
     "default": "default",
     "required": "false"
@@ -100,6 +103,8 @@
     "short_description": "Service Account",
     "description": "The service account associated with the scenario workload pod",
     "variable": "SERVICE_ACCOUNT",
+    "cluster_object": "service_account_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "default": "",
     "required": "false"

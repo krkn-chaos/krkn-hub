@@ -4,6 +4,8 @@
     "short_description": "PVC name",
     "description": "PVC whose volume should be throttled. If VMI_NAME is empty, its mounted pod is resolved automatically.",
     "variable": "PVC_NAME",
+    "cluster_object": "pvc_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "default": "",
     "required": "false"
@@ -13,6 +15,8 @@
     "short_description": "Pod name",
     "description": "Target pod name. Ignored when VMI_NAME or PVC_NAME is set.",
     "variable": "POD_NAME",
+    "cluster_object": "pod_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "default": "",
     "required": "false"
@@ -22,6 +26,8 @@
     "short_description": "VMI name",
     "description": "Target VMI name. Resolves its current virt-launcher pod; use pvc-name to select a specific PVC when the VMI has multiple PVCs.",
     "variable": "VMI_NAME",
+    "cluster_object": "vmi_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
     "type": "string",
     "default": "",
     "required": "false"
@@ -31,6 +37,7 @@
     "short_description": "Namespace",
     "description": "Namespace of the target pod/PVC",
     "variable": "NAMESPACE",
+    "cluster_object": "namespace_name",
     "type": "string",
     "default": "default",
     "required": "true"
