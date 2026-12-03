@@ -45,7 +45,7 @@ TELEMETRY_API_URL | telemetry service endpoint | https://ulnmf9xv7j.execute-api.
 TELEMETRY_USERNAME | telemetry service username | redhat-chaos |
 TELEMETRY_PASSWORD | | No default |
 TELEMETRY_PROMETHEUS_BACKUP | enables/disables prometheus data collection | True |
-TELEMTRY_FULL_PROMETHEUS_BACKUP | if is set to False only the /prometheus/wal folder will be downloaded | False |
+TELEMETRY_FULL_PROMETHEUS_BACKUP | if is set to False only the /prometheus/wal folder will be downloaded | False |
 TELEMETRY_BACKUP_THREADS | number of telemetry download/upload threads | 5 |
 TELEMETRY_ARCHIVE_PATH | local path where the archive files will be temporarly stored | /tmp |
 TELEMETRY_MAX_RETRIES | maximum number of upload retries (if 0 will retry forever)  | 0 |

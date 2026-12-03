@@ -6,32 +6,100 @@ Hosts container images and wrapper for running scenarios supported by [Krkn](htt
 [Krkn-Hub Documentation](https://krkn-chaos.dev/docs/krkn-hub/) is your go-to resource for all things Krkn-Hub.  
 The documentation provides detailed information about the supported scenarios, how to configure and run them using Krkn-Hub, and insights into leveraging the tool for chaos testing. It also includes setup instructions, usage examples, and best practices for integrating Krkn-Hub into your Kubernetes workflows.  
 
+## Image layout and path conventions
+
+**All kraken-hub-owned files are copied to `ROOT_FOLDER` (`/home/krkn`), never
+into the kraken source checkout.** Historically the scenario templates and
+configs were placed inside the kraken git tree
+(`/home/krkn/kraken/scenarios/...`), which coupled kraken-hub files to kraken's
+internal directory layout and made the wrapper scripts hard to reuse. The
+convention now is:
+
+- `ROOT_FOLDER` (default `/home/krkn`, declared as `ENV ROOT_FOLDER` in every
+  scenario Dockerfile) is the home for everything kraken-hub copies into the
+  image: `run.sh`, `env.sh` (scenario defaults), `main_env.sh` (global
+  defaults), `common_run.sh` (shared helpers), the scenario template(s),
+  `config.yaml.template` and, when present, `prep.sh`. Dockerfile `COPY`
+  destinations use `${ROOT_FOLDER}/...` and keep the source file names so the
+  image contents match the repository.
+- `KRAKEN_FOLDER` (default `$ROOT_FOLDER/kraken`) is the kraken checkout that
+  comes from the base image. Files krkn itself consumes at runtime are written
+  there — the rendered krkn config (`$KRAKEN_FOLDER/config/`) and the rendered
+  scenario file (`$KRAKEN_FOLDER/scenarios/`), which keeps krkn's own
+  directory convention.
+- `env.sh` files keep defaults as bare filenames (no paths). `SCENARIO_FILE`
+  names the rendered scenario file (resolved under `$KRAKEN_FOLDER/scenarios/`
+  by the runner), `SCENARIO_TEMPLATE_FILE` the input template (resolved under
+  `ROOT_FOLDER`):
+
+```bash
+export SCENARIO_FILE=${SCENARIO_FILE:=app_outage.yaml}
+export SCENARIO_TEMPLATE_FILE=${SCENARIO_TEMPLATE_FILE:=app_outages.yaml.template}
+```
+
+If your group builds its own images or runner scripts on top of kraken-hub,
+align with this layout: copy your files to `${ROOT_FOLDER}`, reference them
+through the `ROOT_FOLDER`/`KRAKEN_FOLDER` variables, and do not place anything
+inside the kraken checkout.
+
 ## Reusable scenario runner conventions
 
 Scenario `env.sh` files define the scenario output path and input template so
 the same `run.sh` can be reused with caller-provided environment variables.
-Keep the defaults overridable:
+Keep the defaults overridable (see above).
+
+Source `main_env.sh`, the scenario `env.sh` and `common_run.sh` before calling
+`resolve_scenario_path`, then use the resolved path for rendering and all
+later reads or modifications. `resolve_scenario_path` joins relative names
+under the base folder it is given and preserves absolute paths. run.sh then
+exports the resolved path both ways — `SCENARIO_FILE` (what the krkn config
+template references) and `SCENARIO_PATH` — and renders the templates:
 
 ```bash
-export SCENARIO_FILE=${SCENARIO_FILE:=scenarios/app_outage.yaml}
-export SCENARIO_TEMPLATE_FILE=${SCENARIO_TEMPLATE_FILE:=app_outage.yaml.template}
-```
-
-`SCENARIO_FILE` names the rendered scenario. Relative paths are resolved under
-`KRAKEN_FOLDER`; absolute paths are preserved. `SCENARIO_TEMPLATE_FILE` is
-relative to `$KRAKEN_FOLDER/scenarios/`. Include a subdirectory when the
-template is nested, such as `kube/io-hog.yml.template`.
-
-Source `common_run.sh` before calling `resolve_scenario_path`, then use the
-resolved path for rendering and all later reads or modifications:
-
-```bash
-source "$ROOT_FOLDER/env.sh"
+export ROOT_FOLDER KRAKEN_FOLDER   # prep.sh runs as a child process
+source "$ROOT_FOLDER/main_env.sh"
+source "$ROOT_FOLDER/env.sh" || exit $?
 source "$ROOT_FOLDER/common_run.sh"
-SCENARIO_PATH="$(resolve_scenario_path "$SCENARIO_FILE" "$KRAKEN_FOLDER")"
+SCENARIO_PATH="$(resolve_scenario_path "$SCENARIO_FILE" "$KRAKEN_FOLDER/scenarios")"
+export SCENARIO_FILE="$SCENARIO_PATH"
+export SCENARIO_PATH
 
-envsubst < "$KRAKEN_FOLDER/scenarios/$SCENARIO_TEMPLATE_FILE" > "$SCENARIO_PATH"
+envsubst < "$ROOT_FOLDER/$SCENARIO_TEMPLATE_FILE" > "$SCENARIO_PATH"
+envsubst < "$ROOT_FOLDER/$CONFIG_FILE_TEMPLATE" > "$KRAKEN_FOLDER/config/<scenario>_config.yaml"
 ```
+
+`CONFIG_FILE_TEMPLATE` is a global default (`config.yaml.template`, set in
+`main_env.sh`); its rendered output stays under `$KRAKEN_FOLDER/config/`
+because that is where `run_kraken.py` reads it from.
+
+### Scenario-specific preparation: prep.sh
+
+A scenario whose setup goes beyond rendering a template ships a `prep.sh`,
+copied to `${ROOT_FOLDER}/prep.sh`. run.sh executes it (it is **not** sourced)
+right after the paths are resolved, guarded so scenarios without one are
+unaffected, and aborts the run if it fails:
+
+```bash
+if [ -f "$ROOT_FOLDER/prep.sh" ]; then "$ROOT_FOLDER/prep.sh" || exit $?; fi
+```
+
+prep.sh is where the final scenario file is *created* for scenarios that do
+not use a template — decoding a base64-provided scenario and validating it
+against a schema (node-scenarios-bm, service-hijacking) or building it from
+environment variables (http-load). Because it runs as a child process, it
+cannot set variables back in the runner — it works through files, and relies
+on the runner having exported the variables it needs:
+
+| Variable | Value |
+|---|---|
+| `ROOT_FOLDER` | kraken-hub file root (`/home/krkn`) |
+| `KRAKEN_FOLDER` | the kraken checkout from the base image |
+| `SCENARIO_PATH` | absolute path of the scenario file to create |
+| `SCENARIO_FILE` | same path, as referenced by the krkn config |
+
+Variable *derivation* (for example converting CSV inputs into YAML sequences)
+stays in `env.sh`, not prep.sh — those results must land in the runner's own
+shell for `envsubst` to see them.
 
 If a scenario uses different templates based on another variable, select the
 default in `env.sh` while preserving an explicit `SCENARIO_TEMPLATE_FILE`
@@ -45,7 +113,7 @@ else
 fi
 ```
 
-Keep configuration template/output paths specific to the scenario, and quote
+Keep configuration output paths specific to the scenario, and quote
 `ROOT_FOLDER` and `KRAKEN_FOLDER` whenever they are used as paths.
 
 <!-- ### Supported chaos scenarios

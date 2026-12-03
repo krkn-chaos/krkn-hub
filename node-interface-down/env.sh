@@ -7,9 +7,13 @@ export INTERFACES=${INTERFACES:=""}
 export RECOVERY_TIME=${RECOVERY_TIME:="0"}
 export WAIT_DURATION=${WAIT_DURATION:="0"}
 export SCENARIO_TYPE=${SCENARIO_TYPE:=network_chaos_ng_scenarios}
-export SCENARIO_FILE=${SCENARIO_FILE:=scenarios/kube/node-interface-down.yml}
-export SCENARIO_TEMPLATE_FILE=${SCENARIO_TEMPLATE_FILE:=kube/node-interface-down.yml.template}
+export SCENARIO_FILE=${SCENARIO_FILE:=node-interface-down.yml}
+export SCENARIO_TEMPLATE_FILE=${SCENARIO_TEMPLATE_FILE:=node-interface-down.yml.template}
 export IMAGE=${IMAGE:="quay.io/krkn-chaos/krkn-hub-multiarch:workload-krkn-network-chaos"}
 export NODE_NAME=${NODE_NAME:=""}
 export TAINTS=${TAINTS:=""}
 export SERVICE_ACCOUNT=${SERVICE_ACCOUNT:=""}
+
+# Derive YAML sequences from the CSV inputs above
+export_csv_yaml_sequence INTERFACES_YAML "$INTERFACES" || return 1
+export_csv_yaml_sequence TAINTS_YAML "$TAINTS" || return 1
