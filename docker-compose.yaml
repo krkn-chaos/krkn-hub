@@ -169,11 +169,21 @@ services:
         context: ./
         dockerfile: ./node-network-chaos/Dockerfile
       image: quay.io/krkn-chaos/krkn-hub:node-network-chaos
+    gpu-scenarios:
+      build:
+        context: ./
+        dockerfile: ./gpu-scenarios/Dockerfile
+      image: quay.io/krkn-chaos/krkn-hub:gpu-scenarios
     workload-krkn-hog:
       build:
         context: ./workload-krkn-hog
         dockerfile: ./Dockerfile
       image: quay.io/krkn-chaos/krkn-hub:workload-krkn-hog
+    workload-krkn-gpu:
+      build:
+        context: ./workload-krkn-gpu
+        dockerfile: ./Dockerfile
+      image: quay.io/krkn-chaos/krkn-hub:workload-krkn-gpu
     workload-krkn-http-load:
       build:
         context: ./workload-krkn-http-load
