@@ -24,6 +24,7 @@
         "type": "string",
         "variable": "POD_SELECTOR",
         "cluster_object": "pod_label_selector",
+        "cluster_object_format": "brace_map",
         "cluster_object_namespace_variable": "NAMESPACE",
         "validator": "\\{[a-zA-Z0-9-_]+\\: [a-zA-Z0-9-_]+\\}",
         "validation_message": "Pod selector must be in the following format: \"{app: foo}\"",
