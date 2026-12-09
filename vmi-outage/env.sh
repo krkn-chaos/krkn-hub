@@ -8,7 +8,7 @@ export TIMEOUT=${TIMEOUT:=60}
 export KILL_COUNT=${KILL_COUNT:=1}
 # Optional guest reachability MTTR (VMI Running / UEFI → first ping or TCP)
 # Probe always runs from an in-cluster helper pod (krkn-tools image).
-export WAIT_FOR_GUEST_PING=${WAIT_FOR_GUEST_PING:=False}
+export WAIT_FOR_GUEST_PING=${WAIT_FOR_GUEST_PING:=True}
 export GUEST_PING_TIMEOUT=${GUEST_PING_TIMEOUT:=300}
 export GUEST_PING_INTERVAL=${GUEST_PING_INTERVAL:=2}
 export GUEST_PING_METHOD=${GUEST_PING_METHOD:=icmp}
