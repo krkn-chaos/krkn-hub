@@ -13,8 +13,10 @@
     "short_description": "VMI Name",
     "description": "The VirtualMachineInstance name to target (if label selector not specified)",
     "variable": "VMI_NAME",
-    "cluster_object": "vmi_name",
-    "cluster_object_namespace_variable": "NAMESPACE",
+    "cluster_object": {
+      "source": "vmi_name",
+      "namespace_variable": "NAMESPACE"
+    },
     "type": "string",
     "default": "",
     "required": "false"
@@ -24,8 +26,10 @@
     "short_description": "Label Selector",
     "description": "VMI label selector used to target one or more VMIs by label",
     "variable": "LABEL_SELECTOR",
-    "cluster_object": "vmi_label_selector",
-    "cluster_object_namespace_variable": "NAMESPACE",
+    "cluster_object": {
+      "source": "vmi_label_selector",
+      "namespace_variable": "NAMESPACE"
+    },
     "type": "string",
     "validator": "^$|^.+\\=.*$",
     "validation_message": "Label selector must be in the format: key=value",
@@ -37,7 +41,9 @@
     "short_description": "Namespace",
     "description": "Namespace where the target VMI is running",
     "variable": "NAMESPACE",
-    "cluster_object": "namespace_name",
+    "cluster_object": {
+      "source": "namespace_name"
+    },
     "type": "string",
     "default": "default",
     "required": "false"
@@ -145,8 +151,10 @@
     "short_description": "The service account for the VMI network chaos workload",
     "description": "The service account associated with the VMI Network Chaos workload",
     "variable": "SERVICE_ACCOUNT",
-    "cluster_object": "service_account_name",
-    "cluster_object_namespace_variable": "NAMESPACE",
+    "cluster_object": {
+      "source": "service_account_name",
+      "namespace_variable": "NAMESPACE"
+    },
     "type": "string",
     "default": "",
     "required": "false"

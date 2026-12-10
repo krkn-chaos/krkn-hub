@@ -54,6 +54,11 @@ else
          | "\($n): unknown type '\($f.type)'"),
       (select($f.required != null and ($f.required | IN("true", "false") | not))
          | "\($n): required must be \"true\" or \"false\", got \($f.required | tojson)"),
+      (select($f.cluster_object != null and (($f.cluster_object | type) != "object" or ($f.cluster_object.source | type) != "string" or $f.cluster_object.source == ""))
+         | "\($n): cluster_object must be an object with a non-empty source"),
+      (["cluster_object_kind_variable", "cluster_object_namespace_variable", "cluster_object_parent_variable", "cluster_object_format"][] as $legacy
+         | select($f | has($legacy))
+         | "\($n): legacy cluster metadata key '\($legacy)'"),
       (select($f.type == "number" and ($f | has_default)
               and ($f.default | tostring | test("^-?[0-9]+(\\.[0-9]+)?$") | not))
          | "\($n): number default \($f.default | tojson) is not numeric"),

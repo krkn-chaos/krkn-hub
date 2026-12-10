@@ -4,7 +4,9 @@
         "short_description": "Namespace",
         "description": "Targeted namespace in the cluster",
         "variable": "NAMESPACE",
-        "cluster_object": "namespace_name",
+        "cluster_object": {
+            "source": "namespace_name"
+        },
         "type": "string",
         "default": "openshift-etcd",
         "required": "false"
@@ -14,8 +16,10 @@
         "short_description": "Label Selector",
         "description": "Label of the container(s) to target",
         "variable": "LABEL_SELECTOR",
-        "cluster_object": "pod_label_selector",
-        "cluster_object_namespace_variable": "NAMESPACE",
+        "cluster_object": {
+            "source": "pod_label_selector",
+            "namespace_variable": "NAMESPACE"
+        },
         "type": "string",
         "default": "k8s-app=etcd",
         "validator": "^.+\\=.+$",
@@ -28,8 +32,10 @@
         "description": "Pods to exclude from targetting. For example \"{app: foo}\"",
         "type": "string",
         "variable": "EXCLUDE_LABEL",
-        "cluster_object": "pod_label_selector_exclude",
-        "cluster_object_namespace_variable": "NAMESPACE",
+        "cluster_object": {
+            "source": "pod_label_selector_exclude",
+            "namespace_variable": "NAMESPACE"
+        },
         "validator": "^.+\\=.+$",
         "validation_message": "Exclude Pod selector must be in the following format: \"{app: foo}\"",
         "required": "false"
@@ -49,8 +55,10 @@
         "description": "Name of the container to disrupt",
         "type": "string",
         "variable": "CONTAINER_NAME",
-        "cluster_object": "pod_container_name",
-        "cluster_object_namespace_variable": "NAMESPACE",
+        "cluster_object": {
+            "source": "pod_container_name",
+            "namespace_variable": "NAMESPACE"
+        },
         "default": "etcd",
         "required": "false"
     },

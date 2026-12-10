@@ -4,7 +4,9 @@
         "short_description": "Namespace",
         "description": "Targeted namespace in the cluster ( supports regex )",
         "variable": "NAMESPACE",
-        "cluster_object": "namespace_name",
+        "cluster_object": {
+            "source": "namespace_name"
+        },
         "type": "string",
         "default": "openshift-.*",
         "required": "false"
@@ -14,8 +16,10 @@
         "short_description": "Node names",
         "description": "Name of the node(s) to target. Example: [\"worker-node-1\",\"worker-node-2\",\"master-node-1\"]",
         "variable": "NODE_NAMES",
-        "cluster_object": "node_name",
-        "cluster_object_format": "list",
+        "cluster_object": {
+            "source": "node_name",
+            "format": "list"
+        },
         "type": "string",
         "default": "",
         "required": "false"
@@ -25,7 +29,9 @@
         "short_description": "Node label selector",
         "description": "Label selector to target nodes",
         "variable": "NODE_LABEL_SELECTOR",
-        "cluster_object": "node_label_selector",
+        "cluster_object": {
+            "source": "node_label_selector"
+        },
         "type": "string",
         "default": "",
         "required": "false"
@@ -35,8 +41,10 @@
         "short_description": "Pod label",
         "description": "Label of the pod(s) to target ex. \"app=test\"",
         "variable": "POD_LABEL",
-        "cluster_object": "pod_label_selector",
-        "cluster_object_namespace_variable": "NAMESPACE",
+        "cluster_object": {
+            "source": "pod_label_selector",
+            "namespace_variable": "NAMESPACE"
+        },
         "type": "string",
         "default": "",
         "required": "false"
@@ -46,8 +54,10 @@
         "short_description": "Pod exclude label",
         "description": "Pods matching this label will be excluded from the chaos even if they match other criteria",
         "variable": "EXCLUDE_LABEL",
-        "cluster_object": "pod_label_selector_exclude",
-        "cluster_object_namespace_variable": "NAMESPACE",
+        "cluster_object": {
+            "source": "pod_label_selector_exclude",
+            "namespace_variable": "NAMESPACE"
+        },
         "type": "string",
         "default": "",
         "required": "false"
