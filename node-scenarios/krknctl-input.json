@@ -15,6 +15,9 @@
         "short_description": "Label Selector",
         "description": "Node label to target",
         "variable": "LABEL_SELECTOR",
+        "cluster_object": {
+            "source": "node_label_selector"
+        },
         "type": "string",
         "default": "node-role.kubernetes.io/worker",
         "required": "false"
@@ -24,6 +27,9 @@
 	    "short_description":"Node exclude label",
         "description":"Label for excluding one or more nodes from chaos",
         "variable":"EXCLUDE_LABEL",
+        "cluster_object": {
+            "source": "node_label_selector_exclude"
+        },
         "type":"string",
         "default":"",
         "required":"false"
@@ -33,6 +39,10 @@
         "short_description": "Node Name",
         "description": "Node name to inject faults in case of targeting a specific node; Can set multiple node names separated by a comma",
         "variable": "NODE_NAME",
+        "cluster_object": {
+            "source": "node_name",
+            "format": "comma"
+        },
         "type": "string",
         "validator": "^$|^([a-zA-Z0-9.-_]+(,)?)+[^,]$",
         "validation_message": "node name can be one or more node names comma separated: e.g node-name or node-name-1,node-name2",

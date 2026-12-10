@@ -4,6 +4,9 @@
         "short_description": "Namespace",
         "description": "Targeted namespace in the cluster",
         "variable": "NAMESPACE",
+        "cluster_object": {
+            "source": "namespace_name"
+        },
         "type": "string",
         "default": "default",
         "required": "true"
@@ -23,6 +26,10 @@
         "description": "Label selector to target VMs (e.g. app=myvm). Optional if vm-name is set",
         "type": "string",
         "variable": "LABEL_SELECTOR",
+        "cluster_object": {
+            "source": "vmi_label_selector",
+            "namespace_variable": "NAMESPACE"
+        },
         "default": "",
         "required": "false"
     },
@@ -94,6 +101,9 @@
         "short_description": "Guest ping helper namespace",
         "description": "Namespace for the probe pod; empty defaults to the VMI namespace",
         "variable": "GUEST_PING_NAMESPACE",
+        "cluster_object": {
+            "source": "namespace_name"
+        },
         "type": "string",
         "default": "",
         "required": "false"
@@ -103,6 +113,10 @@
         "short_description": "Guest ping helper pod",
         "description": "Leave empty for icmp (ephemeral helper with NET_RAW). For tcp, optionally reuse CI/templates/guest-ping-diagnosis-pod.yaml",
         "variable": "GUEST_PING_POD",
+        "cluster_object": {
+            "source": "pod_name",
+            "namespace_variable": "GUEST_PING_NAMESPACE"
+        },
         "type": "string",
         "default": "",
         "required": "false"
