@@ -6,6 +6,7 @@
         "variable": "GPU_FAULT_TYPE",
         "type": "enum",
         "allowed_values": "vram-pressure,compute-pressure,clock-limit,power-limit",
+        "separator": ",",
         "required": "true"
     },
     {
