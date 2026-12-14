@@ -4,6 +4,9 @@
         "short_description": "Namespace",
         "description": "Namespace of the pod to which filter need to be applied",
         "variable": "NAMESPACE",
+        "cluster_object": {
+            "source": "namespace_name"
+        },
         "type": "string",
         "required": "true"
     },
@@ -21,6 +24,10 @@
         "short_description": "Label selector",
         "description": "When pod_name is not specified, pod matching the label will be selected for the chaos scenario",
         "variable": "LABEL_SELECTOR",
+        "cluster_object": {
+            "source": "pod_label_selector",
+            "namespace_variable": "NAMESPACE"
+        },
         "type": "string",
         "default": "",
         "required": "false"
@@ -30,6 +37,10 @@
 	    "short_description":"Pod exclude label",
         "description":"Pods matching this label will be excluded from the chaos even if they match other criteria",
         "variable":"EXCLUDE_LABEL",
+        "cluster_object": {
+            "source": "pod_label_selector_exclude",
+            "namespace_variable": "NAMESPACE"
+        },
         "type":"string",
         "default":"",
         "required":"false"
@@ -39,6 +50,10 @@
         "short_description": "Pod name",
         "description": "When label_selector is not specified, pod matching the name will be selected for the chaos scenario",
         "variable": "POD_NAME",
+        "cluster_object": {
+            "source": "pod_name",
+            "namespace_variable": "NAMESPACE"
+        },
         "type": "string",
         "default": "",
         "required": "false"

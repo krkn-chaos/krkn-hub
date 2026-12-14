@@ -27,6 +27,9 @@
 	    "short_description":"Namespace",
         "description":"Namespace where the scenario container will be deployed",
         "variable":"NAMESPACE",
+        "cluster_object": {
+            "source": "namespace_name"
+        },
         "type":"string",
         "default":"default"
     },
@@ -35,6 +38,9 @@
          "short_description":"Node Selector",
          "description":"Node selector where the scenario containers will be scheduled in the format \"<selector>=<value>\". NOTE:  Will be instantiated a container per each node selected with the same scenario options. If left empty a random node will be selected",
          "variable":"NODE_SELECTOR",
+         "cluster_object": {
+             "source": "node_label_selector"
+         },
          "type":"string",
          "validator": "^$|^.+\\=.*$",
          "validation_message": "Node selector must be in the format: key=value",

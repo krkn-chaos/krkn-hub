@@ -4,6 +4,9 @@
     "short_description": "Node label selector",
     "description": "Label selector to target one or more nodes (e.g. node-role.kubernetes.io/worker). If omitted, NODE_NAME is used instead.",
     "variable": "LABEL_SELECTOR",
+    "cluster_object": {
+      "source": "node_label_selector"
+    },
     "type": "string",
     "default": "",
     "required": "false"
@@ -13,6 +16,9 @@
     "short_description": "Target node name",
     "description": "Exact node name to target when --label-selector is not specified",
     "variable": "NODE_NAME",
+    "cluster_object": {
+      "source": "node_name"
+    },
     "type": "string",
     "default": "",
     "required": "false"
@@ -107,6 +113,9 @@
     "short_description": "Deployment namespace",
     "description": "Kubernetes namespace where the scenario helper pod will be scheduled.",
     "variable": "NAMESPACE",
+    "cluster_object": {
+      "source": "namespace_name"
+    },
     "type": "string",
     "default": "default",
     "required": "false"
@@ -125,6 +134,10 @@
     "short_description": "Service account name",
     "description": "Kubernetes service account to assign to the helper pod (leave empty to use the namespace default).",
     "variable": "SERVICE_ACCOUNT",
+    "cluster_object": {
+      "source": "service_account_name",
+      "namespace_variable": "NAMESPACE"
+    },
     "type": "string",
     "default": "",
     "required": "false"
