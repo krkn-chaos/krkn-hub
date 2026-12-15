@@ -31,6 +31,9 @@
         "short_description":"Namespace",
         "description":"The namespace containing the target service and where the attacker pods will be deployed",
         "variable":"NAMESPACE",
+        "cluster_object": {
+            "source": "namespace_name"
+        },
         "type":"string",
         "default":"default",
         "required":"false"
@@ -40,6 +43,10 @@
         "short_description":"Target service",
         "description":"The service name (or the hostname/IP address in case an external target will be hit) that will be affected by the attack.Must be empty if TARGET_SERVICE_LABEL will be set",
         "variable":"TARGET_SERVICE",
+        "cluster_object": {
+            "source": "service_name",
+            "namespace_variable": "NAMESPACE"
+        },
         "type":"string",
         "default":"",
         "required":"false"
@@ -57,6 +64,10 @@
         "short_description":"Target service label",
         "description":"The label that will be used to select one or more services.Must be left empty if TARGET_SERVICE variable is set",
         "variable":"TARGET_SERVICE_LABEL",
+        "cluster_object": {
+            "source": "service_label_selector",
+            "namespace_variable": "NAMESPACE"
+        },
         "type":"string",
         "default":"",
         "required":"false"

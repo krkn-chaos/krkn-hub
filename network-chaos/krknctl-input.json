@@ -33,6 +33,9 @@
         "description": "When NODE_NAME is not specified, a node with matching label_selector is selected for running.",
         "type": "string",
         "variable": "LABEL_SELECTOR",
+        "cluster_object": {
+            "source": "node_label_selector"
+        },
         "default": "node-role.kubernetes.io/master",
         "required": "false"
     },
@@ -69,6 +72,10 @@
         "description": "Node name to inject faults in case of targeting a specific node; Can set multiple node names separated by a comma.",
         "type": "string",
         "variable": "NODE_NAME",
+        "cluster_object": {
+            "source": "node_name",
+            "format": "comma"
+        },
         "default": "",
         "required": "false",
         "group": "egress"
