@@ -13,6 +13,9 @@
         "short_description": "Namespace",
         "description": "Namespace to target - all application routes will go inaccessible if pod selector is empty ( Required )",
         "variable": "NAMESPACE",
+        "cluster_object": {
+            "source": "namespace_name"
+        },
         "type": "string",
         "required": "true"
     },
@@ -22,6 +25,11 @@
         "description": "Pods to target. For example \"{app: foo}\"",
         "type": "string",
         "variable": "POD_SELECTOR",
+        "cluster_object": {
+            "source": "pod_label_selector",
+            "format": "brace_map",
+            "namespace_variable": "NAMESPACE"
+        },
         "validator": "\\{[a-zA-Z0-9-_]+\\: [a-zA-Z0-9-_]+\\}",
         "validation_message": "Pod selector must be in the following format: \"{app: foo}\"",
         "required": "true"
