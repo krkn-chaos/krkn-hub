@@ -24,7 +24,7 @@ envsubst < "$ROOT_FOLDER/$SCENARIO_TEMPLATE_FILE" > "$SCENARIO_PATH"
 envsubst < "$ROOT_FOLDER/$CONFIG_FILE_TEMPLATE" > "$CONFIG_FILE"
 
 # Validate if namespace parameter is set
-if [[ -z $NAMESPACE ]]; then
+if [[ -z "$NAMESPACE" ]]; then
   echo "Requires NAMESPACE parameter to be set, please check"
   exit 1
 fi
