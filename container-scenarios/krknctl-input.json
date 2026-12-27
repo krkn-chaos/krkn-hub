@@ -22,7 +22,7 @@
         },
         "type": "string",
         "default": "k8s-app=etcd",
-        "validator": "^.+\\=.+$",
+        "validator": "^.+\\=.*$",
         "validation_message": "Label selector must be in the format: key=value",
         "required": "false"
     },

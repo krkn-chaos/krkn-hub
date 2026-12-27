@@ -30,7 +30,7 @@
             "format": "brace_map",
             "namespace_variable": "NAMESPACE"
         },
-        "validator": "\\{[a-zA-Z0-9-_]+\\: [a-zA-Z0-9-_]+\\}",
+        "validator": "\\{[a-zA-Z0-9._/-]+\\: [a-zA-Z0-9._-]+\\}",
         "validation_message": "Pod selector must be in the following format: \"{app: foo}\"",
         "required": "true"
     },
@@ -40,7 +40,7 @@
         "description": "Pods to exclude after using pod-selector to target. For example \"{app: foo}\"",
         "type": "string",
         "variable": "EXCLUDE_LABEL",
-        "validator": "\\{[a-zA-Z0-9-_]+\\: [a-zA-Z0-9-_]+\\}",
+        "validator": "\\{[a-zA-Z0-9._/-]+\\: [a-zA-Z0-9._-]+\\}",
         "validation_message": "Exclude Pod selector must be in the following format: \"{app: foo}\"",
         "required": "false"
     },
