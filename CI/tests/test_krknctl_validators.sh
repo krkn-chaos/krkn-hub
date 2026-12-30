@@ -36,9 +36,11 @@ for field in pod-selector exclude-selector; do
   check reject application-outages "$field" "{app: foo/bar}"
 done
 
-check accept container-scenarios label-selector "k8s-app=etcd"
-check accept container-scenarios label-selector "tier="
-check reject container-scenarios label-selector "tier"
+for field in label-selector exclude-selector; do
+  check accept container-scenarios "$field" "k8s-app=etcd"
+  check accept container-scenarios "$field" "tier="
+  check reject container-scenarios "$field" "tier"
+done
 
 for scenario in syn-flood http-load; do
   check accept "$scenario" node-selectors "zone=a;zone=b"
